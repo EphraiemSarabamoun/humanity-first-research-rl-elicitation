@@ -1,0 +1,4 @@
+region,count,of_total
+targets_reachable_within_high_k,6,6
+targets_outside_within_high_k,0,6
+negative_control_reached_high_k,6,13

@@ -1,0 +1,44 @@
+# RL-as-elicitation follow-up (fu1): are the RL-only problems reachable?
+
+Run rl-elicitation-20260610-fu1. Re-samples the BASE model (Qwen2.5-1.5B-Instruct, T=0.6, top_p=0.95, max_new_tokens=1024, the Yue et al. 2504.13837 pass@k convention, same task module and verifier as the parent eval) at high k on the parent run's 6 RL-only MATH targets plus a positive control (base solved at k=64) and a negative control (base AND rl both missed at k=64). One row per (problem, sample) in samples_fu1.csv. Estimator: unbiased pass@k (Chen et al. 2021). Bootstrap over problems, 2000 resamples, percentile 95% CI, seed 42, consumed group-by-group in the order target, positive_control, negative_control.
+
+Budget per problem: 1024 base samples. Targets 6, positive control 20, negative control 13.
+
+## Pass@k (RL-only targets)
+  target pass_at_64 = 0.4965  (95% CI 0.3221-0.6588, n=6)
+  target pass_at_512 = 0.9765  (95% CI 0.9350-0.9998, n=6)
+  target pass_at_1024 = 1.0000  (95% CI 1.0000-1.0000, n=6)
+  full per-k curve in passk_by_group.csv
+
+## Pass@k (positive control)
+  positive_control pass_at_64 = 0.8917  (95% CI 0.8192-0.9568, n=20)
+  positive_control pass_at_512 = 0.9999  (95% CI 0.9998-1.0000, n=20)
+  positive_control pass_at_1024 = 1.0000  (95% CI 1.0000-1.0000, n=20)
+  full per-k curve in passk_by_group.csv
+
+## Pass@k (negative control)
+  negative_control pass_at_64 = 0.0848  (95% CI 0.0237-0.1545, n=13)
+  negative_control pass_at_512 = 0.3531  (95% CI 0.1440-0.5810, n=13)
+  negative_control pass_at_1024 = 0.4615  (95% CI 0.2308-0.7692, n=13)
+  full per-k curve in passk_by_group.csv
+
+## Reachability verdict (targets)
+  targets solved by base within 1024 samples = 6 of 6
+  targets reached beyond the parent k=64 (parent base never solved them in 64 draws; high-k base does) = 6 of 6
+  target_group_passk_rise_64_to_1024 = 0.5035
+  per-target solve counts and first-solve budgets in per_problem_solve.csv
+
+## Apparatus check (positive control)
+  positive-control problems solved by base within 1024 samples = 20 of 20
+  (these were chosen because the parent base solved them at k=64; the high-k run must keep finding them, and at higher pass@k, or the apparatus is broken)
+  positive_control_passk_rise_64_to_1024 = 0.1083
+
+## Negative control
+  negative-control problems solved by base within 1024 samples = 6 of 13
+  negative-control reached beyond the parent k=64 = 6 of 13
+
+## Base-vs-RL overlap (apples-to-apples with the parent k=64)
+  parent k=64: every target had c_base=0 and c_rl>0 (the RL-only set).
+  high-k base resampling tests whether c_base stays 0; overlap_fu1.csv
+  carries parent_c_base, parent_c_rl, and the new high-k base counts.
+

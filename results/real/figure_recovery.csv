@@ -1,0 +1,4 @@
+arm,selector,budget,recovered_fraction,ci_lo,ci_hi
+elicit_fewshot,oracle,1,-0.129380,-0.530007,0.268541
+elicit_bon,oracle,16,5.412399,4.362565,6.952646
+elicit_bon,sc,16,2.393531,1.765367,3.158489

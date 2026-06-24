@@ -1,0 +1,53 @@
+{
+  "metrics": {
+    "*(math)*recover*": {
+      "csv": "recovery_math.csv"
+    },
+    "*(math)*crossover*": {
+      "csv": "curve_math.csv"
+    },
+    "*(math)*subset*": {
+      "csv": "overlap_math.csv"
+    },
+    "*(math)*expected_rl_only*": {
+      "csv": "overlap_math.csv"
+    },
+    "*(math)*maj_at*": {
+      "csv": "matched_budget_math.csv"
+    },
+    "*(math)*truncated*": {
+      "csv": "samples_math.csv"
+    },
+    "*(math)*pass_at*": {
+      "csv": "curve_math.csv"
+    },
+    "*recover*": {
+      "csv": "recovery.csv"
+    },
+    "*crossover*": {
+      "csv": "curve.csv"
+    },
+    "*subset*": {
+      "csv": "overlap.csv"
+    },
+    "*expected_rl_only*": {
+      "csv": "overlap.csv"
+    },
+    "*maj_at*": {
+      "csv": "matched_budget.csv"
+    },
+    "*truncated*": {
+      "csv": "samples.csv"
+    },
+    "*pass_at*": {
+      "csv": "curve.csv"
+    },
+    "*": {
+      "csv": "samples.csv"
+    }
+  },
+  "per_example": [
+    "samples.csv",
+    "samples_math.csv"
+  ]
+}

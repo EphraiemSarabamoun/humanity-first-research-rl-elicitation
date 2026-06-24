@@ -1,0 +1,26 @@
+# Project record source (consumed by the verify gate and publish tooling).
+# Scaffolded with the analysis layer 2026-06-10; update stage/status as the
+# run advances.
+name: rl-elicitation
+title: "Is Everything GRPO Does Elicitation? Pass@k Crossover, Solved-Set Subsets, and Matched-Compute Recovery at Small Scale"
+question: >
+  After GRPO-with-verifiable-rewards on a small instruction-tuned model on
+  math, can every measurable change be represented as elicitation of the base
+  model? Three escalating tests: (a) base-vs-RL pass@k crossover at large k
+  (k up to 128, 200 held-out problems), (b) per-problem solved-set subset
+  structure with the rl-only contrapositive list written out, (c) the
+  fraction of the RL pass@1 gain recovered by few-shot prompting and
+  verifier-based best-of-N on the base model at matched inference compute.
+stage: run
+status: "GRPO training in flight on the GPU host; analysis layer + frozen CSV schema in place and self-tested against the verify gate; eval CSVs pending."
+tags:
+  - rl
+  - elicitation
+  - pass-at-k
+  - grpo
+  - ai-safety
+collaborators:
+  - "Ephraiem Sarabamoun"
+links:
+  code_local: "~/projects/rl-elicitation"
+references_bib: citations.bib

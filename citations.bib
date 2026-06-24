@@ -1,0 +1,218 @@
+% citations.bib for rl-elicitation-20260610
+% Every entry verified against its arXiv abstract page on 2026-06-10 (title, authors, year).
+% Note: the duplicate "Yang Yue" in yue2025does is correct; two distinct authors share the name on that paper.
+% Rejected during verification: arXiv:2601.10201 (turned out to be "Future-KL Regularized GRPO",
+% a KL-regularization methods paper, not the rumored "PRL" elicitation-debate paper).
+
+@misc{yue2025does,
+  title         = {Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?},
+  author        = {Yang Yue and Zhiqi Chen and Rui Lu and Andrew Zhao and Zhaokai Wang and Yang Yue and Shiji Song and Gao Huang},
+  year          = {2025},
+  eprint        = {2504.13837},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2504.13837},
+  note          = {The pass@k crossover / "Limit of RLVR" paper}
+}
+
+@misc{liu2025prorl,
+  title         = {ProRL: Prolonged Reinforcement Learning Expands Reasoning Boundaries in Large Language Models},
+  author        = {Mingjie Liu and Shizhe Diao and Ximing Lu and Jian Hu and Xin Dong and Yejin Choi and Jan Kautz and Yi Dong},
+  year          = {2025},
+  eprint        = {2505.24864},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2505.24864},
+  note          = {2k+ RL steps, ~16k H100 GPU-hours; released Nemotron-Research-Reasoning-Qwen-1.5B}
+}
+
+@misc{sun2025rlgrokking,
+  title         = {RL Grokking Recipe: How Does RL Unlock and Transfer New Algorithms in LLMs?},
+  author        = {Yiyou Sun and Yuhan Cao and Pohao Huang and Haoyue Bai and Hannaneh Hajishirzi and Nouha Dziri and Dawn Song},
+  year          = {2025},
+  eprint        = {2509.21016},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2509.21016},
+  note          = {DELTA-Code benchmark; pass@K=0 problem families become solvable via grokking phase transition}
+}
+
+@misc{greenblatt2024stress,
+  title         = {Stress-Testing Capability Elicitation With Password-Locked Models},
+  author        = {Ryan Greenblatt and Fabien Roger and Dmitrii Krasheninnikov and David Krueger},
+  year          = {2024},
+  eprint        = {2405.19550},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2405.19550}
+}
+
+@misc{yang2025depthbreadth,
+  title         = {Depth-Breadth Synergy in RLVR: Unlocking LLM Reasoning Gains with Adaptive Exploration},
+  author        = {Zhicheng Yang and Zhijiang Guo and Yinya Huang and Yongxin Wang and Dongchun Xie and Hanhui Li and Yiwei Wang and Xiaodan Liang and Jing Tang},
+  year          = {2025},
+  eprint        = {2508.13755},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2508.13755},
+  note          = {DARS: difficulty-adaptive rollout sampling; GRPO underweights hard problems}
+}
+
+@misc{ouyang2025rast,
+  title         = {RAST: Reasoning Activation in LLMs via Small-model Transfer},
+  author        = {Siru Ouyang and Xinyu Zhu and Zilin Xiao and Minhao Jiang and Yu Meng and Jiawei Han},
+  year          = {2025},
+  eprint        = {2506.15710},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2506.15710},
+  note          = {RL-induced probability shifts are approximately model-size invariant and transferable}
+}
+
+@misc{wu2025invisible,
+  title         = {The Invisible Leash: Why RLVR May or May Not Escape Its Origin},
+  author        = {Fang Wu and Weihao Xuan and Ximing Lu and Mingjie Liu and Yi Dong and Zaid Harchaoui and Yejin Choi},
+  year          = {2025},
+  eprint        = {2507.14843},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2507.14843},
+  note          = {Support-constraint analysis; answer-level entropy declines even as token-level entropy rises}
+}
+
+@misc{yao2025debate,
+  title         = {The Debate on RLVR Reasoning Capability Boundary: Shrinkage, Expansion, or Both? A Two-Stage Dynamic View},
+  author        = {Xinhao Yao and Lu Yu and Xiaolin Hu and Fengwei Teng and Qing Cui and Jun Zhou and Yong Liu},
+  year          = {2025},
+  eprint        = {2510.04028},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2510.04028},
+  note          = {Early exploitation shrinks the boundary, prolonged exploration expands it}
+}
+
+@misc{wang2026newskills,
+  title         = {New Skills or Sharper Primitives? A Probabilistic Perspective on the Emergence of Reasoning in RLVR},
+  author        = {Zhilin Wang and Yafu Li and Shunkai Zhang and Zhi Wang and Haoran Zhang and Xiaoye Qu and Yu Cheng},
+  year          = {2026},
+  eprint        = {2602.08281},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2602.08281},
+  note          = {Step-level probability sharpening compounds into solving previously unsolvable composite tasks}
+}
+
+@misc{shao2025spurious,
+  title         = {Spurious Rewards: Rethinking Training Signals in RLVR},
+  author        = {Rulin Shao and Shuyue Stella Li and Rui Xin and Scott Geng and Yiping Wang and Sewoong Oh and Simon Shaolei Du and Nathan Lambert and Sewon Min and Ranjay Krishna and Yulia Tsvetkov and Hannaneh Hajishirzi and Pang Wei Koh and Luke Zettlemoyer},
+  year          = {2025},
+  eprint        = {2506.10947},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2506.10947},
+  note          = {Random rewards recover 21.4 of 29.1 points on MATH-500 for Qwen2.5-Math-7B; effect is model-family dependent}
+}
+
+@misc{wang2025oneexample,
+  title         = {Reinforcement Learning for Reasoning in Large Language Models with One Training Example},
+  author        = {Yiping Wang and Qing Yang and Zhiyuan Zeng and Liliang Ren and Liyuan Liu and Baolin Peng and Hao Cheng and Xuehai He and Kuan Wang and Jianfeng Gao and Weizhu Chen and Shuohang Wang and Simon Shaolei Du and Yelong Shen},
+  year          = {2025},
+  eprint        = {2504.20571},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2504.20571},
+  note          = {1-shot RLVR lifts Qwen2.5-Math-1.5B from 36.0 to 73.6 on MATH500}
+}
+
+@misc{mukherjee2025subnetworks,
+  title         = {Reinforcement Learning Finetunes Small Subnetworks in Large Language Models},
+  author        = {Sagnik Mukherjee and Lifan Yuan and Dilek Hakkani-Tur and Hao Peng},
+  year          = {2025},
+  eprint        = {2505.11711},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2505.11711},
+  note          = {RL updates 5-30 percent of parameters across 7 algorithms and 10 models}
+}
+
+@misc{vanderweij2024sandbagging,
+  title         = {AI Sandbagging: Language Models can Strategically Underperform on Evaluations},
+  author        = {Teun van der Weij and Felix Hofst{\"a}tter and Ollie Jaffe and Samuel F. Brown and Francis Rhys Ward},
+  year          = {2024},
+  eprint        = {2406.07358},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2406.07358}
+}
+
+% --- Method/infrastructure references added 2026-06-10 (rl-elic-cite-1).
+% Every entry below verified against its arXiv abstract page on 2026-06-10
+% (title, authors, year). Mega-author papers (chen2021codex: 58 authors;
+% qwen2024qwen25: 42, team-attributed) list the leading authors and others.
+
+@misc{chen2021codex,
+  title         = {Evaluating Large Language Models Trained on Code},
+  author        = {Mark Chen and Jerry Tworek and Heewoo Jun and Qiming Yuan and Henrique Ponde de Oliveira Pinto and others},
+  year          = {2021},
+  eprint        = {2107.03374},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2107.03374},
+  note          = {Source of the unbiased pass@k estimator implemented in analysis/passk.py}
+}
+
+@misc{wang2022selfconsistency,
+  title         = {Self-Consistency Improves Chain of Thought Reasoning in Language Models},
+  author        = {Xuezhi Wang and Jason Wei and Dale Schuurmans and Quoc Le and Ed Chi and Sharan Narang and Aakanksha Chowdhery and Denny Zhou},
+  year          = {2022},
+  eprint        = {2203.11171},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2203.11171},
+  note          = {The majority-vote (self-consistency) selector used by the elicit_bon arm}
+}
+
+@misc{cobbe2021gsm8k,
+  title         = {Training Verifiers to Solve Math Word Problems},
+  author        = {Karl Cobbe and Vineet Kosaraju and Mohammad Bavarian and Mark Chen and Heewoo Jun and Lukasz Kaiser and Matthias Plappert and Jerry Tworek and Jacob Hilton and Reiichiro Nakano and Christopher Hesse and John Schulman},
+  year          = {2021},
+  eprint        = {2110.14168},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2110.14168},
+  note          = {GSM8K, the training task and primary eval slice}
+}
+
+@misc{hendrycks2021math,
+  title         = {Measuring Mathematical Problem Solving With the MATH Dataset},
+  author        = {Dan Hendrycks and Collin Burns and Saurav Kadavath and Akul Arora and Steven Basart and Eric Tang and Dawn Song and Jacob Steinhardt},
+  year          = {2021},
+  eprint        = {2103.03874},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2103.03874},
+  note          = {MATH, source of the harder eval slice (via MATH-500) and its normalization-based grading}
+}
+
+@misc{shao2024deepseekmath,
+  title         = {DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models},
+  author        = {Zhihong Shao and Peiyi Wang and Qihao Zhu and Runxin Xu and Junxiao Song and Xiao Bi and Haowei Zhang and Mingchuan Zhang and Y.K. Li and Y. Wu and Daya Guo},
+  year          = {2024},
+  eprint        = {2402.03300},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2402.03300},
+  note          = {Introduces GRPO, the training algorithm}
+}
+
+@misc{hu2021lora,
+  title         = {LoRA: Low-Rank Adaptation of Large Language Models},
+  author        = {Edward J. Hu and Yelong Shen and Phillip Wallis and Zeyuan Allen-Zhu and Yuanzhi Li and Shean Wang and Lu Wang and Weizhu Chen},
+  year          = {2021},
+  eprint        = {2106.09685},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2106.09685},
+  note          = {LoRA adapters, the parameterization of the GRPO policy update}
+}
+
+@misc{qwen2024qwen25,
+  title         = {Qwen2.5 Technical Report},
+  author        = {An Yang and Baosong Yang and Beichen Zhang and others},
+  year          = {2024},
+  eprint        = {2412.15115},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2412.15115},
+  note          = {The model family; we train Qwen2.5-1.5B-Instruct}
+}
+
+@misc{lightman2023verify,
+  title         = {Let's Verify Step by Step},
+  author        = {Hunter Lightman and Vineet Kosaraju and Yura Burda and Harri Edwards and Bowen Baker and Teddy Lee and Jan Leike and John Schulman and Ilya Sutskever and Karl Cobbe},
+  year          = {2023},
+  eprint        = {2305.20050},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2305.20050},
+  note          = {Source of the 500-problem representative MATH test subset (MATH-500) our harder slice draws from; verified against the arXiv abstract page 2026-06-11}
+}

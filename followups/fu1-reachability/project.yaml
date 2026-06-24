@@ -1,0 +1,31 @@
+# Project record for the rl-elicitation reachability follow-up (fu1).
+# Consumed by the verify gate and publish tooling. Self-contained sub-project
+# under the rl-elicitation tree so it does not clobber the parent paper.
+name: rl-elicitation-fu1
+title: "Reachable or Just Rare? High-Budget Base Sampling on the Problems a Small GRPO Run Solved That Its Base Model Did Not"
+question: >
+  The parent run (rl-elicitation-20260610) found 6 MATH problems its GRPO
+  model solved that the base model never reached in 64 samples. Are those 6
+  genuinely outside the base model's reachable set, or was 64 samples simply
+  too few draws to find them? We re-sample the base model at k up to 1024 on
+  the 6 targets plus a positive control (base solved at k=64) and a negative
+  control (base and RL both missed at k=64), measure pass@k as a function of
+  the budget, and read the verdict as reachable-but-rare (every target found
+  with enough draws, supporting the pure-elicitation framing) versus
+  outside-reachable-within-budget (targets that stay unsolved at k=1024, a
+  limit on that framing).
+stage: run
+status: "high-k base sampling on a single consumer GPU; pass@k analysis with an independent recompute and the CSV-first reproducibility contract."
+tags:
+  - rl
+  - elicitation
+  - pass-at-k
+  - sampling-budget
+  - reachability
+  - ai-safety
+collaborators:
+  - "Ephraiem Sarabamoun"
+links:
+  code_local: "~/projects/rl-elicitation/followups/fu1-reachability"
+  parent_run: "rl-elicitation-20260610"
+references_bib: references.bib

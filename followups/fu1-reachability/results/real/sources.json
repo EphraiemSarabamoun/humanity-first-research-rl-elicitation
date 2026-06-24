@@ -1,0 +1,22 @@
+{
+  "metrics": {
+    "*pass_at*": {
+      "csv": "passk_by_group.csv"
+    },
+    "*passk_rise*": {
+      "csv": "passk_by_group.csv"
+    },
+    "*solved*": {
+      "csv": "per_problem_solve.csv"
+    },
+    "*reached*": {
+      "csv": "per_problem_solve.csv"
+    },
+    "*": {
+      "csv": "samples_fu1.csv"
+    }
+  },
+  "per_example": [
+    "samples_fu1.csv"
+  ]
+}

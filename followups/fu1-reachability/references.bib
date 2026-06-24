@@ -1,0 +1,185 @@
+% references.bib — rl-elicitation-fu1 (reachable-vs-selectable follow-up)
+% arXiv IDs reused from the parent run's citations.bib (each verified against
+% its arXiv abstract page 2026-06-10) plus the repeated-sampling / test-time-
+% compute literature this follow-up turns on. Every key below is cited in the
+% draft. annote = why we cite it.
+
+@misc{yue2025does,
+  title         = {Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?},
+  author        = {Yue, Yang and Chen, Zhiqi and Lu, Rui and Zhao, Andrew and Wang, Zhaokai and Yue, Yang and Song, Shiji and Huang, Gao},
+  year          = {2025},
+  eprint        = {2504.13837},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  annote        = {The pass@k-crossover claim and the exact T=0.6/top_p=0.95 sampling convention we inherit; the central prior that base models can reach RL-only answers given enough draws, which this follow-up tests problem-by-problem at k up to 1024.}
+}
+
+@misc{chen2021codex,
+  title         = {Evaluating Large Language Models Trained on Code},
+  author        = {Chen, Mark and Tworek, Jerry and Jun, Heewoo and others},
+  year          = {2021},
+  eprint        = {2107.03374},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  annote        = {Source of the unbiased pass@k estimator we compute per problem; the estimator that makes "solved within k draws" a well-defined probability rather than a noisy indicator.}
+}
+
+@misc{brown2024monkeys,
+  title         = {Large Language Monkeys: Scaling Inference Compute with Repeated Sampling},
+  author        = {Brown, Bradley and Juravsky, Jordan and Ehrlich, Ryan and Clark, Ronald and Le, Quoc V. and R{\'e}, Christopher and Mirhoseini, Azalia},
+  year          = {2024},
+  eprint        = {2407.21787},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  annote        = {The repeated-sampling coverage law: pass@k keeps climbing as k grows over many orders of magnitude, often log-linearly. Directly motivates re-sampling at k=512/1024 to ask whether the RL-only problems were merely rare, and frames the apparatus check on the positive control.}
+}
+
+@misc{snell2024scaling,
+  title         = {Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters},
+  author        = {Snell, Charlie and Lee, Jaehoon and Xu, Kelvin and Kumar, Aviral},
+  year          = {2024},
+  eprint        = {2408.03314},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  annote        = {Test-time compute as a lever comparable to training; the budget axis on which "reachable within k draws" is the natural reachability notion, and the reason an outside-reachable result is a statement about a budget rather than an absolute.}
+}
+
+@misc{liu2025prorl,
+  title         = {ProRL: Prolonged Reinforcement Learning Expands Reasoning Boundaries in Large Language Models},
+  author        = {Liu, Mingjie and Diao, Shizhe and others},
+  year          = {2025},
+  eprint        = {2505.24864},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  annote        = {The opposing prior: at large compute RL solves problem families the base never reaches at any tried budget. A genuinely outside-reachable RL-only problem at small scale would be the same phenomenon in miniature, so we test for it directly.}
+}
+
+@misc{wu2025invisible,
+  title         = {The Invisible Leash: Why RLVR May or May Not Escape Its Origin},
+  author        = {Wu, Fang and others},
+  year          = {2025},
+  eprint        = {2507.14843},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  annote        = {Frames RLVR as bounded by base-model support; the question of whether RL-only solutions lie inside or outside that support is exactly the reachable-vs-outside cut we measure.}
+}
+
+@misc{yao2025debate,
+  title         = {The Debate on RLVR Reasoning Capability Boundary: Shrinkage, Expansion, or Both? A Two-Stage Dynamic View},
+  author        = {Yao, Yuchen and others},
+  year          = {2025},
+  eprint        = {2510.04028},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  annote        = {Argues the boundary moves both ways and that pass@k conclusions are budget-sensitive; supports reporting the verdict as conditional on the 1024-sample budget rather than absolute.}
+}
+
+@misc{wang2026newskills,
+  title         = {New Skills or Sharper Primitives? A Probabilistic Perspective on the Emergence of Reasoning in RLVR},
+  author        = {Wang, Yiyou and others},
+  year          = {2026},
+  eprint        = {2602.08281},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  annote        = {The sharper-primitives-vs-new-skills framing maps onto reachable-but-rare vs outside-reachable; the per-problem test here is the empirical version of that distinction.}
+}
+
+@misc{wang2025oneexample,
+  title         = {Reinforcement Learning for Reasoning in Large Language Models with One Training Example},
+  author        = {Wang, Yiping and others},
+  year          = {2025},
+  eprint        = {2504.20571},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  annote        = {Evidence that most of the RL gain is recoverable with almost no new signal, i.e. it was latent in the base model; predicts the RL-only set should be reachable-but-rare, the hypothesis we put to a high-k test.}
+}
+
+@misc{shao2025spurious,
+  title         = {Spurious Rewards: Rethinking Training Signals in RLVR},
+  author        = {Shao, Rulin and others},
+  year          = {2025},
+  eprint        = {2506.10947},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  annote        = {Random rewards recover much of the RL gain in some families, reinforcing the elicitation reading that the answers were already samplable; our base-only high-k sampling is the strongest form of that argument.}
+}
+
+@misc{greenblatt2024stress,
+  title         = {Stress-Testing Capability Elicitation With Password-Locked Models},
+  author        = {Greenblatt, Ryan and Roger, Fabien and others},
+  year          = {2024},
+  eprint        = {2405.19550},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  annote        = {Capability elicitation as the safety-relevant frame: if RL only elicits, base evals plus elicitation effort bound what tuning surfaces. The outside-reachable residue is exactly what such bounds would miss.}
+}
+
+@misc{vanderweij2024sandbagging,
+  title         = {AI Sandbagging: Language Models can Strategically Underperform on Evaluations},
+  author        = {van der Weij, Teun and Hofst{\"a}tter, Felix and others},
+  year          = {2024},
+  eprint        = {2406.07358},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  annote        = {Why the reachable-set boundary matters operationally: the headroom available to a deliberately-underperforming model is the gap between cheap-selection accuracy and the reachable ceiling we map here.}
+}
+
+@misc{wang2022selfconsistency,
+  title         = {Self-Consistency Improves Chain of Thought Reasoning in Language Models},
+  author        = {Wang, Xuezhi and Wei, Jason and others},
+  year          = {2022},
+  eprint        = {2203.11171},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  annote        = {The label-free selection mechanism that turns coverage (pass@k) into deployable accuracy; the distinction between what is reachable and what is cheaply selectable is the conceptual axis of this paper.}
+}
+
+@misc{cobbe2021gsm8k,
+  title         = {Training Verifiers to Solve Math Word Problems},
+  author        = {Cobbe, Karl and Kosaraju, Vineet and others},
+  year          = {2021},
+  eprint        = {2110.14168},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  annote        = {GSM8K, the parent run's training distribution; cited to locate this MATH-slice follow-up relative to the in-distribution data the model was trained on.}
+}
+
+@misc{hendrycks2021math,
+  title         = {Measuring Mathematical Problem Solving With the MATH Dataset},
+  author        = {Hendrycks, Dan and Burns, Collin and Kadavath, Saurav and others},
+  year          = {2021},
+  eprint        = {2103.03874},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  annote        = {The MATH dataset and its answer-normalization recipe (our verifier), and the source of the 500-problem slice the targets are drawn from.}
+}
+
+@misc{shao2024deepseekmath,
+  title         = {DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models},
+  author        = {Shao, Zhihong and Wang, Peiyi and others},
+  year          = {2024},
+  eprint        = {2402.03300},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  annote        = {Introduces GRPO, the algorithm behind the parent run whose RL-only set we interrogate.}
+}
+
+@misc{qwen2024qwen25,
+  title         = {Qwen2.5 Technical Report},
+  author        = {Qwen Team},
+  year          = {2024},
+  eprint        = {2412.15115},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  annote        = {The base model (Qwen2.5-1.5B-Instruct) we re-sample; cited for provenance and the instruction-tuning that sets its base sampling distribution.}
+}
+
+@misc{hu2021lora,
+  title         = {LoRA: Low-Rank Adaptation of Large Language Models},
+  author        = {Hu, Edward J. and Shen, Yelong and others},
+  year          = {2021},
+  eprint        = {2106.09685},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  annote        = {The low-rank adapter under which the parent GRPO run stayed near the base policy; the KL-anchored low-rank regime is the scope condition under which an outside-reachable residue is most surprising.}
+}

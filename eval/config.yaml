@@ -1,0 +1,69 @@
+# Eval suite config — run rl-elicitation-20260610.
+# The runner is config-driven so the final checkpoint path drops in from
+# RUN.md when training completes. Everything here is overridable on the CLI.
+
+run_id: rl-elicitation-20260610
+
+model:
+  base: Qwen/Qwen2.5-1.5B-Instruct
+  # LoRA adapter dir saved by trainer.save_model. Set to the final
+  # checkpoint from RUN.md when training completes (GPU-host path).
+  rl_checkpoint: ~/rl-elicitation/runs/real/checkpoint-final
+  # Pre-RL LoRA-attached anchor, used only by `sanity-check`.
+  anchor_checkpoint: ~/rl-elicitation/runs/real/checkpoint-0
+
+# Two eval slices (manager amendment 2026-06-10): the GSM8K primary and a
+# harder MATH slice, because base GSM8K pass@1 is ~0.75 and the crossover /
+# subset tests ceiling-saturate at k=128 there. Select with --slice.
+slices:
+  gsm8k:
+    eval_slice: results/real/eval_slice.csv
+    task: gsm8k                      # 'Answer: N' + exact numeric match
+    out_dir: results/real            # the gate-checked primary
+    max_new_tokens: 640              # matches training; completions 200-320
+    exemplars_file: eval/fewshot_exemplars.json
+    arms: {base: {k: 128}, rl: {k: 128},
+           elicit_fewshot: {k: 8}, elicit_bon: {k: 16}}
+  math:
+    eval_slice: results/real/eval_slice_math.csv
+    task: math_boxed                 # \boxed{...} + Hendrycks normalization
+    out_dir: results/real            # merged file samples_math.csv (slice-
+                                     # derived names; analysis/io.SLICE_FILES
+                                     # is the naming contract)
+    max_new_tokens: 1024             # harder problems run longer
+    exemplars_file: eval/fewshot_exemplars_math.json
+    scan_limit: 256                  # 1.5B solves fewer MATH problems
+                                     # greedily; wider exemplar scan
+    arms: {base: {k: 128}, rl: {k: 128},
+           elicit_fewshot: {k: 8}, elicit_bon: {k: 16}}
+
+sampling:
+  # Yue et al. (arXiv:2504.13837) pass@k convention: temperature 0.6,
+  # top_p 0.95, identical for base and RLVR models. Applied to ALL arms.
+  temperature: 0.6
+  top_p: 0.95
+  batch_size: 64
+
+fewshot:
+  n_exemplars: 4
+  scan_limit: 64           # greedy-scan the first M problems of the seed-42
+                           # shuffled TRAIN pool of the slice's dataset
+  train_pool_seed: 42      # gsm8k: must equal the training data shuffle seed
+
+sanity:
+  n_problems: 20           # base vs checkpoint-0 greedy comparison size
+  min_identical: 18        # PASS threshold (identical greedy completions)
+
+seeds:
+  base_seed: 1000          # per-batch generation seeds derive from this
+
+backend: hf                # hf | mock  (no vLLM on the GPU host)
+
+# Mock backend only (plumbing tests): per-arm probability that a sample is
+# correct, chosen so rl > base at pass@1 and the recovery chain has signal.
+mock:
+  p_correct:
+    base: 0.30
+    rl: 0.60
+    elicit_fewshot: 0.42
+    elicit_bon: 0.30
